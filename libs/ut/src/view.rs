@@ -52,6 +52,6 @@ where
     }
     #[cfg(all(feature = "view_on", not(feature = "view_off")))]
     {
-        println!("[VIEW] \"{}\" => {:?}", _desc, _value);
+        eprintln!("[VIEW] \"{}\" => {:?}", _desc, _value);
     }
 }
