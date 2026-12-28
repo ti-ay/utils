@@ -144,26 +144,26 @@ macro_rules! ut_outerrln {
 
 #[cfg(feature = "out_on")]
 #[doc(hidden)]
-pub fn __internal_print_out(_args: std::fmt::Arguments, _newline: bool) {
+pub fn __internal_print_out(args: std::fmt::Arguments, newline: bool) {
     use std::io::Write;
     let mut stdout = std::io::stdout();
-    if _newline {
-        let _ = writeln!(stdout, "{}", _args);
+    if newline {
+        let _ = writeln!(stdout, "{}", args);
     } else {
-        let _ = write!(stdout, "{}", _args);
+        let _ = write!(stdout, "{}", args);
     }
     let _ = stdout.flush();
 }
 
 #[cfg(feature = "out_on")]
 #[doc(hidden)]
-pub fn __internal_print_outerr(_args: std::fmt::Arguments, _newline: bool) {
+pub fn __internal_print_outerr(args: std::fmt::Arguments, newline: bool) {
     use std::io::Write;
     let mut stderr = std::io::stderr();
-    if _newline {
-        let _ = writeln!(stderr, "{}", _args);
+    if newline {
+        let _ = writeln!(stderr, "{}", args);
     } else {
-        let _ = write!(stderr, "{}", _args);
+        let _ = write!(stderr, "{}", args);
     }
     let _ = stderr.flush();
 }

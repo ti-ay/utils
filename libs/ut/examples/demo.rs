@@ -18,5 +18,4 @@ fn main() {
 
     ut_outln!("Calculation finished: {}", _result);
     ut_outerrln!("stderr output works too");
-    let _ = _result;
 }

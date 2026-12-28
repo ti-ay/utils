@@ -44,9 +44,9 @@ macro_rules! ut_view {
 #[cfg(feature = "view_on")]
 #[doc(hidden)]
 #[inline(always)]
-pub fn __internal_print_view<T>(_desc: &str, _value: &T)
+pub fn __internal_print_view<T>(desc: &str, value: &T)
 where
     T: std::fmt::Debug,
 {
-    eprintln!("[VIEW] \"{}\" => {:?}", _desc, _value);
+    eprintln!("[VIEW] \"{}\" => {:?}", desc, value);
 }

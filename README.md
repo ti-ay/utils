@@ -38,7 +38,6 @@ it).
     * `note_on`
     * `time_on`
     * `view_on`
-    * `out_on` (controls all four output macros)
 
 ---
 

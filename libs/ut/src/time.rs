@@ -53,8 +53,8 @@ macro_rules! ut_time {
 #[cfg(feature = "time_on")]
 #[doc(hidden)]
 #[inline(always)]
-pub fn __internal_print_time(_label: &str, _duration: std::time::Duration) {
-    eprintln!("[TIME] [{}] took: {}", _label, format_duration(_duration));
+pub fn __internal_print_time(label: &str, duration: std::time::Duration) {
+    eprintln!("[TIME] [{}] took: {}", label, format_duration(duration));
 }
 
 #[cfg(feature = "time_on")]

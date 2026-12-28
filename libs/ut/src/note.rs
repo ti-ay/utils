@@ -37,6 +37,6 @@ macro_rules! ut_note {
 #[cfg(feature = "note_on")]
 #[doc(hidden)]
 #[inline(always)]
-pub fn __internal_print_note(_args: std::fmt::Arguments) {
-    std::eprintln!("[NOTE] {}", _args);
+pub fn __internal_print_note(args: std::fmt::Arguments) {
+    std::eprintln!("[NOTE] {}", args);
 }
