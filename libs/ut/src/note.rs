@@ -17,7 +17,7 @@
 /// ut_note!("Hello world!");
 /// // [NOTE] Hello world!
 /// ```
-#[cfg(all(feature = "note_on", not(feature = "note_off")))]
+#[cfg(feature = "note_on")]
 #[macro_export]
 macro_rules! ut_note {
     ($($args:tt)*) => {
@@ -26,7 +26,7 @@ macro_rules! ut_note {
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
-#[cfg(not(all(feature = "note_on", not(feature = "note_off"))))]
+#[cfg(not(feature = "note_on"))]
 #[macro_export]
 macro_rules! ut_note {
     ($($args:tt)*) => {
@@ -36,10 +36,7 @@ macro_rules! ut_note {
 
 #[inline(always)]
 pub fn __internal_print_note(_args: std::fmt::Arguments) {
-    #[cfg(all(feature = "note_on", feature = "note_off"))]
-    compile_error!("Cannot use both 'note_on' and 'note_off' for the macro 'ut_note'");
-
-    #[cfg(all(feature = "note_on", not(feature = "note_off")))]
+    #[cfg(feature = "note_on")]
     {
         std::eprintln!("[NOTE] {}", _args);
     }

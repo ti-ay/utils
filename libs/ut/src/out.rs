@@ -20,7 +20,7 @@
 /// ut_out!("Hello world!");
 /// // Hello world!Hello world!
 /// ```
-#[cfg(all(feature = "out_on", not(feature = "out_off")))]
+#[cfg(feature = "out_on")]
 #[macro_export]
 macro_rules! ut_out {
     ($($args:tt)*) => {
@@ -29,7 +29,7 @@ macro_rules! ut_out {
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
-#[cfg(not(all(feature = "out_on", not(feature = "out_off"))))]
+#[cfg(not(feature = "out_on"))]
 #[macro_export]
 macro_rules! ut_out {
     ($($args:tt)*) => {
@@ -57,7 +57,7 @@ macro_rules! ut_out {
 /// // Hello world!
 /// // Hello world!
 /// ```
-#[cfg(all(feature = "out_on", not(feature = "out_off")))]
+#[cfg(feature = "out_on")]
 #[macro_export]
 macro_rules! ut_outln {
     ($($args:tt)*) => {
@@ -66,7 +66,7 @@ macro_rules! ut_outln {
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
-#[cfg(not(all(feature = "out_on", not(feature = "out_off"))))]
+#[cfg(not(feature = "out_on"))]
 #[macro_export]
 macro_rules! ut_outln {
     ($($args:tt)*) => {
@@ -93,7 +93,7 @@ macro_rules! ut_outln {
 /// ut_outerr!("Hello world!");
 /// // Hello world!Hello world!
 /// ```
-#[cfg(all(feature = "out_on", not(feature = "out_off")))]
+#[cfg(feature = "out_on")]
 #[macro_export]
 macro_rules! ut_outerr {
     ($($args:tt)*) => {
@@ -102,7 +102,7 @@ macro_rules! ut_outerr {
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
-#[cfg(not(all(feature = "out_on", not(feature = "out_off"))))]
+#[cfg(not(feature = "out_on"))]
 #[macro_export]
 macro_rules! ut_outerr {
     ($($args:tt)*) => {
@@ -130,7 +130,7 @@ macro_rules! ut_outerr {
 /// // Hello world!
 /// // Hello world!
 /// ```
-#[cfg(all(feature = "out_on", not(feature = "out_off")))]
+#[cfg(feature = "out_on")]
 #[macro_export]
 macro_rules! ut_outerrln {
     ($($args:tt)*) => {
@@ -139,7 +139,7 @@ macro_rules! ut_outerrln {
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
-#[cfg(not(all(feature = "out_on", not(feature = "out_off"))))]
+#[cfg(not(feature = "out_on"))]
 #[macro_export]
 macro_rules! ut_outerrln {
     ($($args:tt)*) => {
@@ -149,12 +149,7 @@ macro_rules! ut_outerrln {
 
 #[doc(hidden)]
 pub fn __internal_print_out(_args: std::fmt::Arguments, _newline: bool) {
-    #[cfg(all(feature = "out_on", feature = "out_off"))]
-    {
-        compile_error!("Cannot use both 'out_on' and 'out_off' for macro 'ut_out'/'ut_outln'");
-    }
-
-    #[cfg(all(feature = "out_on", not(feature = "out_off")))]
+    #[cfg(feature = "out_on")]
     {
         use std::io::Write;
         let mut stdout = std::io::stdout();
@@ -169,14 +164,7 @@ pub fn __internal_print_out(_args: std::fmt::Arguments, _newline: bool) {
 
 #[doc(hidden)]
 pub fn __internal_print_outerr(_args: std::fmt::Arguments, _newline: bool) {
-    #[cfg(all(feature = "out_on", feature = "out_off"))]
-    {
-        compile_error!(
-            "Cannot use both 'out_on' and 'out_off' for macro 'ut_outerr'/'ut_outerrln'"
-        );
-    }
-
-    #[cfg(all(feature = "out_on", not(feature = "out_off")))]
+    #[cfg(feature = "out_on")]
     {
         use std::io::Write;
         let mut stderr = std::io::stderr();

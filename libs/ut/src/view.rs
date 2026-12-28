@@ -20,7 +20,7 @@
 /// ut_view!(5);
 /// // [VIEW] "5" => 5
 /// ```
-#[cfg(all(feature = "view_on", not(feature = "view_off")))]
+#[cfg(feature = "view_on")]
 #[macro_export]
 macro_rules! ut_view {
     ($desc:expr, $val:expr) => {
@@ -33,7 +33,7 @@ macro_rules! ut_view {
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
-#[cfg(not(all(feature = "view_on", not(feature = "view_off"))))]
+#[cfg(not(feature = "view_on"))]
 #[macro_export]
 macro_rules! ut_view {
     ($($args:tt)*) => {
@@ -46,11 +46,7 @@ pub fn __internal_print_view<T>(_desc: &str, _value: &T)
 where
     T: std::fmt::Debug,
 {
-    #[cfg(all(feature = "view_on", feature = "view_off"))]
-    {
-        compile_error!("Cannot use both 'view_on' and 'view_off' for macro 'ut_view'");
-    }
-    #[cfg(all(feature = "view_on", not(feature = "view_off")))]
+    #[cfg(feature = "view_on")]
     {
         eprintln!("[VIEW] \"{}\" => {:?}", _desc, _value);
     }

@@ -34,10 +34,7 @@ pub fn __internal_variable_print_time<F, R>(_label: &str, f: F) -> R
 where
     F: FnOnce() -> R,
 {
-    #[cfg(all(feature = "time_on", feature = "time_off"))]
-    compile_error!("Cannot use both 'time_on' and 'time_off' for macro 'ut_time'");
-
-    #[cfg(all(feature = "time_on", not(feature = "time_off")))]
+    #[cfg(feature = "time_on")]
     {
         let start = std::time::Instant::now();
         let result = f();
@@ -45,13 +42,13 @@ where
         result
     }
 
-    #[cfg(any(not(feature = "time_on"), feature = "time_off"))]
+    #[cfg(not(feature = "time_on"))]
     {
         f()
     }
 }
 
-#[cfg(all(feature = "time_on", not(feature = "time_off")))]
+#[cfg(feature = "time_on")]
 fn variable_print_time(label: &str, duration: std::time::Duration) {
     eprint!("[TIME] [{}] took: ", label);
     if duration > std::time::Duration::from_secs(10) {
