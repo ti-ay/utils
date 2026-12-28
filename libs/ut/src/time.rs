@@ -4,7 +4,7 @@
 /// Prints to stderr.
 ///
 /// Disabled by default; disabled calls still evaluate the timed expression and
-/// return its value, but do not print timing information.
+/// return its value, but do not evaluate the label or print timing information.
 ///
 /// ### Setup
 /// ```toml
@@ -21,46 +21,72 @@
 /// let _ = ut_time!("Fibonacci of 40", fib(40));
 /// // [TIME] [Fibonacci of 40] took: 570 ms
 /// ```
+#[cfg(feature = "time_on")]
 #[macro_export]
 macro_rules! ut_time {
-    ($label:expr, $code:expr) => {{ $crate::time::__internal_variable_print_time($label, || $code) }};
+    ($label:expr, $code:expr) => {{
+        let __ut_label = $label;
+        let __ut_start = ::std::time::Instant::now();
+        let __ut_result = $code;
+        $crate::time::__internal_print_time(__ut_label, __ut_start.elapsed());
+        __ut_result
+    }};
 
-    ($code:expr) => {
-        $crate::ut_time!(stringify!($code), $code)
-    };
+    ($code:expr) => {{
+        let __ut_start = ::std::time::Instant::now();
+        let __ut_result = $code;
+        $crate::time::__internal_print_time(stringify!($code), __ut_start.elapsed());
+        __ut_result
+    }};
 }
 
-#[doc(hidden)]
-#[inline(always)]
-pub fn __internal_variable_print_time<F, R>(_label: &str, f: F) -> R
-where
-    F: FnOnce() -> R,
-{
-    #[cfg(feature = "time_on")]
-    {
-        let start = std::time::Instant::now();
-        let result = f();
-        crate::time::variable_print_time(_label, start.elapsed());
-        result
-    }
+/// Disabled expansion: evaluates the timed expression once and returns its
+/// value without evaluating the label or printing timing information.
+#[cfg(not(feature = "time_on"))]
+#[macro_export]
+macro_rules! ut_time {
+    ($label:expr, $code:expr) => {{ $code }};
 
-    #[cfg(not(feature = "time_on"))]
-    {
-        f()
-    }
+    ($code:expr) => {{ $code }};
 }
 
 #[cfg(feature = "time_on")]
-fn variable_print_time(label: &str, duration: std::time::Duration) {
-    eprint!("[TIME] [{}] took: ", label);
-    if duration > std::time::Duration::from_secs(10) {
-        eprintln!("{} s", duration.as_secs());
-        return;
-    }
+#[doc(hidden)]
+#[inline(always)]
+pub fn __internal_print_time(_label: &str, _duration: std::time::Duration) {
+    eprintln!("[TIME] [{}] took: {}", _label, format_duration(_duration));
+}
 
+#[cfg(feature = "time_on")]
+fn format_duration(duration: std::time::Duration) -> String {
     if duration < std::time::Duration::from_millis(1) {
-        eprintln!("{} μs", duration.as_micros());
-        return;
+        let micros = duration.as_micros();
+        if micros == 0 {
+            format!("{} ns", duration.as_nanos())
+        } else {
+            format!("{} μs", micros)
+        }
+    } else if duration < std::time::Duration::from_secs(1) {
+        format!("{} ms", duration.as_millis())
+    } else {
+        format!("{:.2} s", duration.as_secs_f64())
     }
-    eprintln!("{} ms", duration.as_millis());
+}
+
+#[cfg(all(test, feature = "time_on"))]
+mod tests {
+    use super::format_duration;
+    use std::time::Duration;
+
+    #[test]
+    fn formats_durations_at_cutoffs() {
+        assert_eq!(format_duration(Duration::ZERO), "0 ns");
+        assert_eq!(format_duration(Duration::from_nanos(500)), "500 ns");
+        assert_eq!(format_duration(Duration::from_micros(250)), "250 μs");
+        assert_eq!(format_duration(Duration::from_millis(1)), "1 ms");
+        assert_eq!(format_duration(Duration::from_millis(999)), "999 ms");
+        assert_eq!(format_duration(Duration::from_secs(1)), "1.00 s");
+        assert_eq!(format_duration(Duration::from_millis(9500)), "9.50 s");
+        assert_eq!(format_duration(Duration::from_secs(12)), "12.00 s");
+    }
 }

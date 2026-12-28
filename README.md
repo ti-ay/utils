@@ -3,7 +3,8 @@
 `ut` provides a suite of utility macros for debug and output operations.
 All macros are disabled by default and enabled via Cargo features.
 When a macro is disabled, it expands to `()` and does not evaluate its arguments.
-`ut_time!` still evaluates the timed expression and returns its value.
+`ut_time!` still evaluates the timed expression and returns its value, but does
+not evaluate its label.
 
 ## Macros
 

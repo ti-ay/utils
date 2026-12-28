@@ -11,7 +11,7 @@
 //!
 //! All macros are disabled by default. When disabled, they expand to `()` and
 //! do not evaluate their arguments. `ut_time!` still evaluates the timed
-//! expression and returns its value.
+//! expression and returns its value, but does not evaluate its label.
 //!
 //! ### Available features
 //! + `ut_on` -> enables all macros (`view_on`, `note_on`, `time_on`, `out_on`)
