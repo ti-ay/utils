@@ -17,10 +17,20 @@
 /// ut_note!("Hello world!");
 /// // [NOTE] Hello world!
 /// ```
+#[cfg(all(feature = "note_on", not(feature = "note_off")))]
 #[macro_export]
 macro_rules! ut_note {
     ($($args:tt)*) => {
         $crate::note::__internal_print_note(format_args!($($args)*));
+    };
+}
+
+/// Disabled expansion: does not evaluate arguments and expands to nothing.
+#[cfg(not(all(feature = "note_on", not(feature = "note_off"))))]
+#[macro_export]
+macro_rules! ut_note {
+    ($($args:tt)*) => {
+        ()
     };
 }
 

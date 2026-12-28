@@ -1,10 +1,9 @@
 //! Holds the internal method [`crate::time::__internal_variable_print_time`].
 
-
 /// Prints the time it took to execute a code block with a variable metric from seconds to microseconds.
 /// Default is disabled.
 /// Prints to stderr.
-/// 
+///
 /// ### Setup
 /// ```toml
 /// [features]
@@ -36,9 +35,7 @@ where
     F: FnOnce() -> R,
 {
     #[cfg(all(feature = "time_on", feature = "time_off"))]
-    compile_error!(
-        "Cannot use both 'time_on' and 'time_off' for macro 'ut_time'"
-    );
+    compile_error!("Cannot use both 'time_on' and 'time_off' for macro 'ut_time'");
 
     #[cfg(all(feature = "time_on", not(feature = "time_off")))]
     {
