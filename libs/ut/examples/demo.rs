@@ -10,13 +10,13 @@ fn fib(n: u64) -> u64 {
 fn main() {
     ut_note!("Starting heavy computation");
 
-    let result = ut_time!({
+    let _result = ut_time!({
         let val = fib(30);
         ut_view!(val);
         val
     });
 
-    ut_outln!("Calculation finished: {}", result);
+    ut_outln!("Calculation finished: {}", _result);
     ut_outerrln!("stderr output works too");
-    let _ = result;
+    let _ = _result;
 }
