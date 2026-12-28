@@ -1,7 +1,10 @@
 [package]
 name = "ut"
-version = "0.2.0"
+version.workspace = true
 edition.workspace = true
+description = "Compile-time toggleable utility macros for debugging and output."
+license = "MIT"
+repository = "https://github.com/ti-ay/utils"
 
 [features]
 default = []

@@ -1,16 +1,16 @@
-//! Holds the internal method [`crate::note::__internal_print_note`].
+//! Note macro for prefixed debug messages.
 
-/// Prints a message with a prefix.
-/// Default is disabled.
-/// Prints to stderr.
+/// Prints a message with a prefix to stderr.
+///
+/// Disabled by default; disabled calls do not evaluate their arguments.
 ///
 /// ### Setup
 /// ```toml
 /// [features]
 /// default = []
 /// print_note = ["ut/note_on"]
-/// dont_print_note = ["ut/note_off"]
 /// ```
+///
 /// ### Examples
 /// ```ignore
 /// use ut::ut_note;
@@ -20,9 +20,9 @@
 #[cfg(feature = "note_on")]
 #[macro_export]
 macro_rules! ut_note {
-    ($($args:tt)*) => {
+    ($($args:tt)*) => {{
         $crate::note::__internal_print_note(format_args!($($args)*));
-    };
+    }};
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
@@ -34,10 +34,9 @@ macro_rules! ut_note {
     };
 }
 
+#[cfg(feature = "note_on")]
+#[doc(hidden)]
 #[inline(always)]
 pub fn __internal_print_note(_args: std::fmt::Arguments) {
-    #[cfg(feature = "note_on")]
-    {
-        std::eprintln!("[NOTE] {}", _args);
-    }
+    std::eprintln!("[NOTE] {}", _args);
 }

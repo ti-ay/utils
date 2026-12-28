@@ -1,16 +1,14 @@
-//! Holds the internal methods [`crate::out::__internal_print_out`] and
-//! [`crate::out::__internal_print_outerr`].
+//! Output macros for stdout and stderr.
 
 /// Prints a message without a newline to stdout.
 /// After the message stdout is flushed.
-/// Default is disabled.
+/// Disabled by default; disabled calls do not evaluate their arguments.
 ///
 /// ### Setup
 /// ```toml
 /// [features]
 /// default = []
 /// print_out = ["ut/out_on"]
-/// dont_print_out = ["ut/out_off"]
 /// ```
 ///
 /// ### Examples
@@ -23,9 +21,9 @@
 #[cfg(feature = "out_on")]
 #[macro_export]
 macro_rules! ut_out {
-    ($($args:tt)*) => {
+    ($($args:tt)*) => {{
         $crate::out::__internal_print_out(format_args!($($args)*), false);
-    };
+    }};
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
@@ -39,14 +37,13 @@ macro_rules! ut_out {
 
 /// Prints a message with a newline to stdout.
 /// After the message stdout is flushed.
-/// Default is disabled.
+/// Disabled by default; disabled calls do not evaluate their arguments.
 ///
 /// ### Setup
 /// ```toml
 /// [features]
 /// default = []
 /// print_out = ["ut/out_on"]
-/// dont_print_out = ["ut/out_off"]
 /// ```
 ///
 /// ### Examples
@@ -60,9 +57,9 @@ macro_rules! ut_out {
 #[cfg(feature = "out_on")]
 #[macro_export]
 macro_rules! ut_outln {
-    ($($args:tt)*) => {
+    ($($args:tt)*) => {{
         $crate::out::__internal_print_out(format_args!($($args)*), true);
-    };
+    }};
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
@@ -76,14 +73,13 @@ macro_rules! ut_outln {
 
 /// Prints a message without a newline to stderr.
 /// After the message stderr is flushed.
-/// Default is disabled.
+/// Disabled by default; disabled calls do not evaluate their arguments.
 ///
 /// ### Setup
 /// ```toml
 /// [features]
 /// default = []
 /// print_err = ["ut/out_on"]
-/// dont_print_err = ["ut/out_off"]
 /// ```
 ///
 /// ### Examples
@@ -96,9 +92,9 @@ macro_rules! ut_outln {
 #[cfg(feature = "out_on")]
 #[macro_export]
 macro_rules! ut_outerr {
-    ($($args:tt)*) => {
+    ($($args:tt)*) => {{
         $crate::out::__internal_print_outerr(format_args!($($args)*), false);
-    };
+    }};
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
@@ -112,14 +108,13 @@ macro_rules! ut_outerr {
 
 /// Prints a message with a newline to stderr.
 /// After the message stderr is flushed.
-/// Default is disabled.
+/// Disabled by default; disabled calls do not evaluate their arguments.
 ///
 /// ### Setup
 /// ```toml
 /// [features]
 /// default = []
 /// print_err = ["ut/out_on"]
-/// dont_print_err = ["ut/out_off"]
 /// ```
 ///
 /// ### Examples
@@ -133,9 +128,9 @@ macro_rules! ut_outerr {
 #[cfg(feature = "out_on")]
 #[macro_export]
 macro_rules! ut_outerrln {
-    ($($args:tt)*) => {
+    ($($args:tt)*) => {{
         $crate::out::__internal_print_outerr(format_args!($($args)*), true);
-    };
+    }};
 }
 
 /// Disabled expansion: does not evaluate arguments and expands to nothing.
@@ -147,32 +142,28 @@ macro_rules! ut_outerrln {
     };
 }
 
+#[cfg(feature = "out_on")]
 #[doc(hidden)]
 pub fn __internal_print_out(_args: std::fmt::Arguments, _newline: bool) {
-    #[cfg(feature = "out_on")]
-    {
-        use std::io::Write;
-        let mut stdout = std::io::stdout();
-        if _newline {
-            let _ = writeln!(stdout, "{}", _args);
-        } else {
-            let _ = write!(stdout, "{}", _args);
-        }
-        let _ = stdout.flush();
+    use std::io::Write;
+    let mut stdout = std::io::stdout();
+    if _newline {
+        let _ = writeln!(stdout, "{}", _args);
+    } else {
+        let _ = write!(stdout, "{}", _args);
     }
+    let _ = stdout.flush();
 }
 
+#[cfg(feature = "out_on")]
 #[doc(hidden)]
 pub fn __internal_print_outerr(_args: std::fmt::Arguments, _newline: bool) {
-    #[cfg(feature = "out_on")]
-    {
-        use std::io::Write;
-        let mut stderr = std::io::stderr();
-        if _newline {
-            let _ = writeln!(stderr, "{}", _args);
-        } else {
-            let _ = write!(stderr, "{}", _args);
-        }
-        let _ = stderr.flush();
+    use std::io::Write;
+    let mut stderr = std::io::stderr();
+    if _newline {
+        let _ = writeln!(stderr, "{}", _args);
+    } else {
+        let _ = write!(stderr, "{}", _args);
     }
+    let _ = stderr.flush();
 }

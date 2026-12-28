@@ -1,15 +1,16 @@
-//! Holds the internal method [`crate::time::__internal_variable_print_time`].
+//! Timing macro for measuring execution time.
 
 /// Prints the time it took to execute a code block with a variable metric from seconds to microseconds.
-/// Default is disabled.
 /// Prints to stderr.
+///
+/// Disabled by default; disabled calls still evaluate the timed expression and
+/// return its value, but do not print timing information.
 ///
 /// ### Setup
 /// ```toml
 /// [features]
 /// default = []
 /// print_time = ["ut/time_on"]
-/// dont_print_time = ["ut/time_off"]
 /// ```
 ///
 /// ### Examples
@@ -22,13 +23,14 @@
 /// ```
 #[macro_export]
 macro_rules! ut_time {
-    ($label:expr ,$code:expr) => {{ $crate::time::__internal_variable_print_time($label, || $code) }};
+    ($label:expr, $code:expr) => {{ $crate::time::__internal_variable_print_time($label, || $code) }};
 
     ($code:expr) => {
         $crate::ut_time!(stringify!($code), $code)
     };
 }
 
+#[doc(hidden)]
 #[inline(always)]
 pub fn __internal_variable_print_time<F, R>(_label: &str, f: F) -> R
 where
